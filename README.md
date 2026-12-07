@@ -24,4 +24,4 @@ El dominio de Canvas está puesto como ejemplo. Reemplaza `https://canvas.exampl
 
 ## Privacidad
 
-Esta copia no incluye datos de usuario, notas, tareas, credenciales guardadas ni historial del navegador. Los tokens y preferencias que se generen al usarla se guardan en el perfil local de Chrome y no forman parte de este repositorio.
+Los tokens y preferencias que se generen al usarla se guardan en el perfil local de Chrome y no forman parte de este repositorio.
