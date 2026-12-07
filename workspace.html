@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142021">
+  <title>Trabajo · NewTab</title>
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+  <main id="work-app" class="work-app">
+    <header class="work-header">
+      <div class="work-heading">
+        <div class="work-title-line"><h1 id="work-title">Cargando trabajo…</h1><span id="work-deadline" class="work-deadline"></span></div>
+      </div>
+      <div class="work-header-actions">
+        <button id="visited-sites-open" class="work-visited-toggle" type="button" aria-haspopup="dialog" aria-controls="visited-sites-dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Sitios visitados <span id="visited-site-count">0</span>
+        </button>
+        <button id="work-left-panels-toggle" class="work-visited-toggle work-panel-visibility-toggle" type="button" aria-expanded="true" title="Ocultar pestañas guardadas y calculadora"><span aria-hidden="true">◧</span><span class="work-panel-toggle-label">Panel izquierdo</span></button>
+        <button id="work-right-panels-toggle" class="work-visited-toggle work-panel-visibility-toggle" type="button" aria-expanded="true" title="Ocultar notas rápidas y por hacer"><span aria-hidden="true">◨</span><span class="work-panel-toggle-label">Panel derecho</span></button>
+        <button id="work-widgets-toggle" class="work-visited-toggle work-widgets-toggle" type="button" aria-controls="work-widget-strip" aria-expanded="true" title="Ocultar widgets">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+          <span id="work-widgets-toggle-label">Ocultar widgets</span>
+        </button>
+        <button id="work-exit" class="work-exit" type="button"><span aria-hidden="true">↗</span> Salir del trabajo</button>
+      </div>
+    </header>
+
+    <section id="work-widget-strip" class="work-widget-strip" aria-label="Widgets de enfoque">
+      <iframe id="work-widgets" title="Escuchando ahora, Pomodoro, citas, clima y cuenta regresiva" allow="clipboard-read; clipboard-write" allowtransparency="true"></iframe>
+    </section>
+
+    <div class="work-columns">
+      <aside class="work-links-column">
+        <section class="work-panel saved-tabs-panel">
+          <div class="work-panel-heading saved-tabs-heading"><div class="saved-tabs-title"><h2>Pestañas guardadas</h2><span id="saved-tab-count">0</span></div><button id="saved-tab-picker-open" class="saved-tab-add-button" type="button" aria-label="Agregar pestaña guardada" title="Agregar pestaña guardada" aria-haspopup="dialog" aria-controls="saved-tab-picker-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <div id="saved-tabs" class="work-list"></div>
+        </section>
+        <section class="work-panel work-calculator-panel" aria-labelledby="work-calculator-title">
+          <div class="work-panel-heading"><h2 id="work-calculator-title">Calculadora</h2></div>
+          <div id="work-calculator" class="work-calculator" tabindex="0" aria-label="Calculadora básica">
+            <div class="work-calculator-display" tabindex="0" aria-label="Pantalla de la calculadora">
+              <output id="work-calculator-expression" class="work-calculator-expression" aria-live="polite"></output>
+              <output id="work-calculator-result" class="work-calculator-result" aria-live="polite">0</output>
+            </div>
+            <div class="work-calculator-keys">
+              <button class="work-calculator-key is-utility" type="button" data-work-calc-action="clear" aria-label="Limpiar">AC</button>
+              <button class="work-calculator-key is-utility" type="button" data-work-calc-action="sign" aria-label="Cambiar signo">±</button>
+              <button class="work-calculator-key is-utility" type="button" data-work-calc-action="percent" aria-label="Porcentaje">%</button>
+              <button class="work-calculator-key is-operator" type="button" data-work-calc-operator="/" aria-label="Dividir">÷</button>
+              <button class="work-calculator-key" type="button" data-work-calc-digit="7">7</button>
+              <button class="work-calculator-key" type="button" data-work-calc-digit="8">8</button>
+              <button class="work-calculator-key" type="button" data-work-calc-digit="9">9</button>
+              <button class="work-calculator-key is-operator" type="button" data-work-calc-operator="*" aria-label="Multiplicar">×</button>
+              <button class="work-calculator-key" type="button" data-work-calc-digit="4">4</button>
+              <button class="work-calculator-key" type="button" data-work-calc-digit="5">5</button>
+              <button class="work-calculator-key" type="button" data-work-calc-digit="6">6</button>
+              <button class="work-calculator-key is-operator" type="button" data-work-calc-operator="-" aria-label="Restar">−</button>
+              <button class="work-calculator-key" type="button" data-work-calc-digit="1">1</button>
+              <button class="work-calculator-key" type="button" data-work-calc-digit="2">2</button>
+              <button class="work-calculator-key" type="button" data-work-calc-digit="3">3</button>
+              <button class="work-calculator-key is-operator" type="button" data-work-calc-operator="+" aria-label="Sumar">+</button>
+              <button class="work-calculator-key work-calculator-key-zero" type="button" data-work-calc-digit="0">0</button>
+              <button class="work-calculator-key" type="button" data-work-calc-action="decimal" aria-label="Punto decimal">.</button>
+              <button class="work-calculator-key is-equals" type="button" data-work-calc-action="equals" aria-label="Igual">=</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="work-notes-column" aria-label="Notas del trabajo">
+        <iframe id="work-notes" title="Notas del trabajo"></iframe>
+      </section>
+
+      <aside class="work-side-column">
+        <section class="work-panel scratch-panel">
+          <div class="work-panel-heading"><h2>Notas rápidas</h2><div class="scratch-actions"><button id="scratch-drag-handle" class="scratch-save-button scratch-drag-handle" type="button" aria-label="Arrastrar nota rápida a cualquier parte de una nota" title="Arrastra a cualquier parte de una nota" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01"/></svg></button><button id="scratch-to-note" class="scratch-save-button" type="button" aria-label="Convertir nota rápida en nota" title="Convertir en nota" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M12 11v7M8.5 14.5h7"/></svg></button></div></div>
+          <textarea id="scratchpad" placeholder="Anota una idea para después…" aria-label="Bloc rápido"></textarea>
+          <p id="scratch-status" class="work-hint" aria-live="polite"></p>
+        </section>
+        <section class="work-panel checklist-panel">
+          <div class="work-panel-heading"><h2>Por hacer</h2></div>
+          <form id="checklist-form" class="checklist-form"><input id="checklist-input" maxlength="160" placeholder="Agregar algo por hacer" aria-label="Nueva tarea del trabajo"><button type="submit" aria-label="Agregar">＋</button></form>
+          <ul id="checklist-list" class="checklist-list"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="exit-work-dialog" class="work-dialog">
+    <h2>Salir del trabajo</h2>
+    <p id="exit-work-message"></p>
+    <div class="work-dialog-actions">
+      <button id="exit-work-cancel" class="secondary" type="button">Seguir trabajando</button>
+      <button id="exit-work-without-save" class="quiet" type="button">Salir sin guardar</button>
+      <button id="exit-work-save" class="primary" type="button">Guardar pestañas y salir</button>
+    </div>
+  </dialog>
+  <dialog id="visited-sites-dialog" class="work-dialog work-visited-dialog" aria-labelledby="visited-sites-title">
+    <div class="visited-dialog-heading"><h2 id="visited-sites-title">Sitios visitados</h2><button id="visited-sites-close" class="visited-dialog-close" type="button" aria-label="Cerrar">×</button></div>
+    <input id="visited-sites-search" class="visited-sites-search" type="search" placeholder="Buscar sitio o página" aria-label="Buscar en sitios visitados" autocomplete="off">
+    <div id="visited-sites-all" class="work-list visited-sites-list"></div>
+  </dialog>
+  <dialog id="saved-tab-picker-dialog" class="work-dialog saved-tab-picker-dialog" aria-labelledby="saved-tab-picker-title">
+    <div class="visited-dialog-heading"><div><h2 id="saved-tab-picker-title">Agregar pestañas guardadas</h2><p>Elige enlaces de tus grupos guardados en Tabs o agrega uno manualmente.</p></div><button id="saved-tab-picker-close" class="visited-dialog-close" type="button" aria-label="Cerrar">×</button></div>
+    <form id="saved-tab-manual-form" class="saved-tab-manual-form">
+      <input id="saved-tab-manual-url" type="url" placeholder="Pega un enlace" aria-label="Enlace para guardar" autocomplete="url" required>
+      <button type="submit" aria-label="Guardar enlace" title="Guardar enlace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+    <div id="saved-tab-picker-list" class="work-list saved-tab-picker-list"></div>
+    <p id="saved-tab-picker-status" class="work-hint" aria-live="polite"></p>
+    <div class="work-dialog-actions"><button id="saved-tab-picker-cancel" class="secondary" type="button">Cancelar</button><button id="saved-tab-picker-save" class="primary" type="button" disabled>Guardar seleccionadas</button></div>
+  </dialog>
+  <script src="workspace.js"></script>
+</body>
+</html>

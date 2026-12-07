@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142021">
+  <title>Workspaces · NewTab</title>
+  <link rel="stylesheet" href="workspaces.css">
+  <link rel="stylesheet" href="floating-nav.css">
+</head>
+<body>
+  <nav class="floating-pill-nav" aria-label="Navegación principal"><a href="notes.html">Notas</a><a href="hello.html">Inicio</a><a href="workspaces.html" aria-current="page">Workspaces</a></nav>
+  <main class="workspaces-page">
+    <header class="workspaces-heading"><div><p>ESPACIOS DE TRABAJO</p><h1>Workspaces</h1></div><button id="create-workspace-open" class="workspace-add" type="button" aria-label="Crear workspace" title="Crear workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></header>
+    <nav class="workspace-view-switch" aria-label="Workspaces"><button id="show-active-workspaces" type="button" aria-pressed="true" class="is-active">Activos <span id="active-workspaces-count">0</span></button><button id="show-archived-workspaces" type="button" aria-pressed="false">Archivados <span id="archived-workspaces-count">0</span></button></nav>
+    <section id="workspaces-grid" class="workspaces-grid" aria-label="Tus workspaces"></section>
+  </main>
+  <dialog id="workspace-create-dialog" class="workspace-dialog">
+    <form id="workspace-create-form" class="workspace-form">
+      <div class="workspace-dialog-heading"><div><h2 id="workspace-dialog-title">Crear un trabajo</h2></div><button id="workspace-dialog-close" class="dialog-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <label>Nombre<input id="workspace-name" maxlength="80" required placeholder="Por ejemplo, Proyecto de investigación"></label>
+      <div class="workspace-date-field"><span>Fecha límite</span><div class="workspace-date-row"><label><input id="workspace-day" type="text" inputmode="numeric" maxlength="2" pattern="\d{1,2}" placeholder="DD" required><small>Día</small></label><label><input id="workspace-month" type="text" inputmode="numeric" maxlength="2" pattern="\d{1,2}" placeholder="MM" required><small>Mes</small></label></div></div>
+      <fieldset><legend>Carpetas de notas</legend><div id="workspace-folder-options" class="workspace-folder-options"></div></fieldset>
+      <div class="workspace-tab-group-field">
+        <span id="workspace-tab-group-label" class="workspace-field-caption">Grupo de Tabs vinculado</span>
+        <div class="workspace-tab-select-wrap">
+          <span class="workspace-tab-select-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M8 5V3.5m8 1.5V3.5M7 9h10"/></svg></span>
+          <button id="workspace-tab-group-trigger" class="workspace-tab-select-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="workspace-tab-group-menu" aria-labelledby="workspace-tab-group-label workspace-tab-group-value">
+            <span class="workspace-tab-select-copy"><strong id="workspace-tab-group-value">Sin grupo de Tabs</strong><small id="workspace-tab-group-detail">Continúa sin pestañas vinculadas</small></span>
+          </button>
+          <svg class="workspace-tab-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          <div id="workspace-tab-group-menu" class="workspace-tab-select-menu" role="listbox" aria-label="Grupos de Tabs" hidden></div>
+          <select id="workspace-tab-group" class="workspace-tab-native-select" tabindex="-1" aria-hidden="true"><option value="">Sin grupo de Tabs</option></select>
+        </div>
+      </div>
+      <p id="workspace-create-status" class="workspace-create-status" role="status" hidden></p>
+      <button id="workspace-create-submit" type="submit" class="workspace-create-submit">Crear y entrar</button>
+    </form>
+  </dialog>
+  <dialog id="workspace-delete-dialog" class="workspace-confirm-dialog">
+    <div class="workspace-confirm-card"><p>ELIMINAR WORKSPACE</p><h2>¿Eliminar este workspace?</h2><div id="workspace-delete-message" role="status"></div><div class="workspace-confirm-actions"><button id="workspace-delete-cancel" type="button">Cancelar</button><button id="workspace-delete-confirm" type="button">Eliminar</button></div></div>
+  </dialog>
+  <script src="workspaces-archive.js"></script>
+</body>
+</html>

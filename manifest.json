@@ -1,0 +1,63 @@
+{
+  "name": "NewTab",
+  "description": "Base Level Extension",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": ["storage", "identity", "alarms", "offscreen", "bookmarks", "tabs", "activeTab", "scripting", "declarativeNetRequest"],
+  "oauth2": {
+    "client_id": "YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/calendar.events.readonly"]
+  },
+  "host_permissions": [
+    "https://accounts.spotify.com/*",
+    "https://api.spotify.com/*",
+    "https://www.googleapis.com/*",
+    "https://canvas.example.com/*",
+    "https://api.microlink.io/*",
+    "https://api.crossref.org/*",
+    "https://lrclib.net/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://api.open-meteo.com/*",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.instagram.com/*",
+    "*://*.youtube.com/*",
+    "*://*.youtu.be/*",
+    "*://*.netflix.com/*"
+  ],
+  "chrome_url_overrides":{
+    "newtab": "hello.html"
+  },
+
+  "action": {
+    "default_title": "Abrir widgets"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "hello.html",
+        "overlay-mode.js",
+        "hello.css",
+        "hello.js",
+        "hello.jpg",
+        "confi.png",
+        "youtube.png",
+        "x.png",
+        "github.png",
+        "netflix.png",
+        "focus-blocked.html"
+      ],
+      "matches": ["http://*/*", "https://*/*"],
+      "use_dynamic_url": true
+    }
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: https://i.scdn.co https://*.scdn.co https://spotifycdn.com https://*.spotifycdn.com https://images.unsplash.com; media-src 'self' data:; frame-src 'self';"
+  }
+}
