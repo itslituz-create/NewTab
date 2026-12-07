@@ -25,3 +25,11 @@ El dominio de Canvas está puesto como ejemplo. Reemplaza `https://canvas.exampl
 ## Privacidad
 
 Los tokens y preferencias que se generen al usarla se guardan en el perfil local de Chrome y no forman parte de este repositorio.
+
+## Problemas
+
+La extensión seguramente hay varios problemas todavía.
+
+## Performance
+
+La performance medida ha sido ok. En computadoras de baja-gama espera resultados peores. 
